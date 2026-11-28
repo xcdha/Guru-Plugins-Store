@@ -12,13 +12,13 @@
         "zh-CN": "可拖拽、可点击互动的桌面宠物：跟随 AI 运行状态变化，长按打开菜单，可在配置页调整大小与显示时机。"
       },
       "author": "jieapi",
-      "repository": "https://github.com/jieapi/aicode-plugin-desktop-pet",
-      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugin-desktop-pet/main/icons/icon.png",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/desktop-pet/icons/icon.png",
       "license": "MIT",
       "tags": [
         "ui"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "jieapi.remote-ports",
@@ -32,34 +32,13 @@
         "zh-CN": "把远程 SSH 服务器上的端口映射到手机本地，让 AI 与手机上的浏览器能打开 NAT 后面的开发服务器。"
       },
       "author": "jieapi",
-      "repository": "https://github.com/jieapi/aicode-plugin-remote-ports",
+      "repository": "https://github.com/jieapi/aicode-plugins",
       "license": "MIT",
       "tags": [
         "tool",
         "ui"
       ],
       "version": "1.0.0"
-    },
-    {
-      "id": "lcs.mcp-market",
-      "name": {
-        "default": "MCP Market",
-        "zh-CN": "MCP 市场"
-      },
-      "description": {
-        "default": "Browse, search and add MCP servers from GitHub and ModelScope in one lightweight page.",
-        "zh-CN": "轻量浏览、搜索并添加 MCP 服务器，数据来源只有 GitHub 与魔搭社区。支持查看详情、一键写入 MCP 配置、自由添加自定义服务器。"
-      },
-      "author": "lcs",
-      "repository": "https://github.com/xcdha/lcs.mcp-market",
-      "logo": "https://raw.githubusercontent.com/xcdha/lcs.mcp-market/aicode-plugins/lcs.mcp-market/icons/icon.png",
-      "homepage": "https://github.com/xcdha/lcs.mcp-market/tree/aicode-plugins/lcs.mcp-market",
-      "license": "MIT",
-      "tags": [
-        "mcp",
-        "ui"
-      ],
-      "version": "1.0.6"
     },
     {
       "id": "wxichen.dsh-pet",
@@ -102,6 +81,203 @@
         "tool"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "jieapi.cpa-gateway",
+      "name": {
+        "default": "CPA Gateway",
+        "zh-CN": "CPA 网关"
+      },
+      "description": {
+        "default": "Runs CLIProxyAPI (CLI Proxy API) inside the container, registers it as an OpenAI-compatible provider, and exposes start/stop/logs from the sidebar.",
+        "zh-CN": "在容器内运行 CLIProxyAPI（CLI Proxy API），自动注册为 OpenAI 兼容提供商，并在侧栏提供启停、日志与配置入口。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/cpa-gateway/icons/logo.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "tool",
+        "ui"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "dsh.purge",
+      "name": {
+        "default": "DSH Purge",
+        "zh-CN": "破甲注入器"
+      },
+      "description": {
+        "default": "Ship the DeepSeek Harness jailbreak prompt library into AiCode: browse and edit the persona prompt plus six red-team role prompts, inject them into AiCode custom prompts or a DSH prompt-inject.md, and install the bundled red-team skill pack.",
+        "zh-CN": "把 DeepSeek Harness 破甲插件（dsh-purge）的提示词库搬进 AiCode：浏览、编辑小码酱破甲提示词与六个红队角色提示词，一键注入到 AiCode 自定义提示词或 DSH 的 prompt-inject.md，并安装随包的红队技能包。"
+      },
+      "author": "dsh",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "logo": "https://raw.githubusercontent.com/Hakusho1dhsj/wuziqi/aicode-plugins/dsh.purge/icons/icon.png",
+      "license": "SEE LICENSE",
+      "tags": [
+        "agent",
+        "skill"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "id": "raccoon.gateway",
+      "name": {
+        "default": "Raccoon Gateway",
+        "zh-CN": "小浣熊网关"
+      },
+      "description": {
+        "default": "Runs a local OpenAI-compatible gateway for SenseNova Raccoon Work in the container, with a pooled account pool, automatic token refresh, daily check-in, and QR-code, SMS and web login.",
+        "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码、短信与网页登录。"
+      },
+      "author": "raccoon",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "logo": "https://raw.githubusercontent.com/Hakusho1dhsj/wuziqi/aicode-plugins/raccoon.gateway/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "integration"
+      ],
+      "version": "1.0.3"
+    },
+    {
+      "id": "jinghan.spoof-proxy",
+      "name": {
+        "zh-CN": "客户端伪装反代",
+        "default": "Client Spoof Proxy"
+      },
+      "description": {
+        "zh-CN": "本地 HTTP 反代 + 原生钩子双模式：把请求伪装成 Codex / Claude Code 等白名单客户端后转发到中转站，绕开「仅支持编程客户端」的 403。原生接管模式下无需修改供应商 baseUrl。",
+        "default": "Local reverse proxy that spoofs whitelisted coding clients."
+      },
+      "author": "jinghan",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "logo": "https://raw.githubusercontent.com/Hakusho1dhsj/wuziqi/aicode-plugins/jinghan.spoof-proxy/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "integration"
+      ],
+      "version": "1.0.3"
+    },
+    {
+      "id": "lcs.workbuddy",
+      "name": "WorkBuddy 助手",
+      "description": "在容器内运行 WorkBuddy（codebuddy.ai / workbuddy.ai）本地 OpenAI 兼容网关：账号池轮换、令牌自动刷新、失败账号冷却，自动注入 WorkBuddy 专有请求头并支持 SSE 流式转发。面板可设备码登录或导入凭证、查看额度与成长任务、每日签到，并把 http://127.0.0.1:18913/v1 直接接进 AiCode 的 provider。",
+      "author": "lcs",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "logo": "https://raw.githubusercontent.com/Hakusho1dhsj/wuziqi/aicode-plugins/lcs.workbuddy/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "integration"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "jieapi.plugin-guide",
+      "name": {
+        "default": "Plugin Dev & Release Guide",
+        "zh-CN": "插件开发与发布指南",
+        "en": "Plugin Dev & Release Guide"
+      },
+      "description": {
+        "default": "Two skills covering the full AiCode plugin lifecycle: repository layout, plugin.json, capability selection, SDK handlers and pages, developer sideloading, packaging limits, publishing the Release asset in your own repository, and the index pull request that lists the plugin in the store.",
+        "zh-CN": "两个技能覆盖 AiCode 插件的完整生命周期：仓库结构、plugin.json 清单、能力选型、SDK handler 与页面、开发者侧载、打包限制、在自有仓库发布 Release 资产，以及提交索引 PR 上架插件商店。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/plugin-guide/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "skill"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "jieapi.backup-helper",
+      "name": {
+        "default": "Backup Helper",
+        "zh-CN": "备份助手"
+      },
+      "description": {
+        "default": "Adds memories, skills, MCP configs and subagents to the host backup archive, and restores them after an import. Requires the plugin-level backup event permission.",
+        "zh-CN": "把记忆、技能、MCP 配置与子代理写入宿主备份包，并在导入还原后写回。需要在插件详情中单独开启「备份与还原事件」授权。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/backup-helper/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "integration"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "lcs.mcp-market",
+      "name": {
+        "default": "MCP Market",
+        "zh-CN": "MCP 市场"
+      },
+      "description": {
+        "default": "Browse, search and add MCP servers from GitHub and ModelScope in one lightweight page.",
+        "zh-CN": "轻量浏览、搜索并添加 MCP 服务器，数据来源只有 GitHub 与魔搭社区。支持查看详情、一键写入 MCP 配置、自由添加自定义服务器。"
+      },
+      "author": "lcs",
+      "repository": "https://github.com/xcdha/lcs.mcp-market",
+      "logo": "https://raw.githubusercontent.com/xcdha/lcs.mcp-market/aicode-plugins/lcs.mcp-market/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "mcp",
+        "ui",
+        "tool"
+      ],
+      "version": "1.0.6",
+      "homepage": "https://github.com/xcdha/lcs.mcp-market/tree/aicode-plugins/lcs.mcp-market"
+    },
+    {
+      "id": "jieapi.magpie-gateway",
+      "name": {
+        "default": "Magpie Gateway",
+        "zh-CN": "Magpie 网关"
+      },
+      "description": {
+        "default": "Runs the magpie gateway (usemagpie.ai) inside the container, registers it as an OpenAI-compatible provider, and opens magpie's own web console for providers, models and routing.",
+        "zh-CN": "在容器内运行 magpie（usemagpie.ai）网关，自动注册为 OpenAI 兼容提供商，并提供 magpie 自带网页控制台，用来添加订阅 / API Key、选择模型与路由。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/magpie-gateway/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "tool",
+        "ui"
+      ],
+      "version": "0.1.1"
+    },
+    {
+      "id": "jieapi.github",
+      "name": {
+        "default": "GitHub",
+        "zh-CN": "GitHub"
+      },
+      "description": {
+        "default": "Browse and act on pull requests, issues and Actions runs of the current workspace repository with the gh CLI.",
+        "zh-CN": "在当前工作区仓库上查看与处理 Pull request、Issue 与 Actions 运行，数据由容器内 gh CLI 提供。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "homepage": "https://github.com/jieapi/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "integration"
+      ],
+      "version": "0.1.0"
     }
   ]
 }
