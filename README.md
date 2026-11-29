@@ -38,10 +38,10 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `id` | string | 是 | 插件唯一标识，必须与包内 `plugin.json` 的 `id` 一致，格式为 `发布者.插件名` |
+| `id` | string | 是 | 插件唯一标识，必须与包内 `plugin.json` 的 `id` 一致；格式为 `发布者.插件名`，恰好一个点分隔两段，每段 1–32 个字符。首字符为 ASCII 小写字母（`a-z`）或汉字（U+3400–U+4DBF、U+4E00–U+9FFF）；后续字符另允许 ASCII 数字（`0-9`）与连字符（`-`）。不支持大写字母、下划线、空格或其它 Unicode 范围（如 CJK 扩展 B 及以后） |
 | `name` | string \| object | 是 | 插件展示名称，可写成字符串或语言映射 |
 | `description` | string \| object | 是 | 插件简介，可写成字符串或语言映射 |
-| `author` | string | 是 | 发布者标识，必须与包内 `plugin.json` 的 `publisher` 一致 |
+| `author` | string | 是 | 发布者标识，必须与包内 `plugin.json` 的 `publisher` 一致，并与 `id` 第一段完全一致；字符规则与 `id` 单段相同（1–32 字符，首字符 ASCII 小写或汉字，后续另允许数字与连字符） |
 | `repository` | string | 是 | 插件源码仓库，必须为 GitHub 仓库地址 |
 | `logo` | string | 否 | 插件图标地址，必须为 https URL |
 | `homepage` | string | 否 | 项目主页地址，必须为 https URL |
@@ -88,7 +88,10 @@
 
 ## Release 规范
 
-- 资产文件名为 `{id}_{version}.zip`。
+- 纯 ASCII 插件 ID 的资产文件名仍为 `{id}_{version}.zip`。
+- 含汉字的插件 ID 使用 `cn-{sha256(id UTF-8)}_{version}.zip`，SHA-256 输出 64 位小写十六进制；例如 `中文.示例插件` 的资产名为 `cn-5d53b86adde587401f28cc5c58687d8d5f5a7a03d9835f49333dff9f3eadebc9_1.0.0.zip`。
+- 中文 ID 与 `publisher` 必须原样写进 ZIP 内的 `plugin.json`；`publisher` 与 `id` 第一段相同。
+- 发布顺序：作者先在自己的 GitHub 仓库创建 Release 并上传资产，再向本仓库提交 `index.json` 条目并合并；宿主读取合并后的整个 `index.json` 发现插件，因此索引条目合并时 Release 资产必须已存在。
 
 ## 维护约定
 
