@@ -316,6 +316,27 @@
         "ui"
       ],
       "version": "0.2.5"
+    },
+    {
+      "id": "xcdha.turn-relay",
+      "name": {
+        "zh-CN": "轮数续命",
+        "default": "Turn Relay"
+      },
+      "description": {
+        "zh-CN": "上游给单会话设了回复轮数上限时，在请求离机前把最早的一段历史摘掉：本地聊天记录完整保留，只有待发送内容变短，上游按新对话继续计数。可按模型生效，支持阈值提前量与压缩/截断两种续命方式。",
+        "default": "When an upstream caps replies per conversation, drop the oldest stretch of history right before the request leaves. The local transcript stays intact; only the outgoing payload gets shorter."
+      },
+      "author": "xcdha",
+      "repository": "https://github.com/xcdha/turn-relay",
+      "logo": "https://raw.githubusercontent.com/xcdha/turn-relay/main/src/icons/icon.png",
+      "homepage": "https://github.com/xcdha/turn-relay",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "integration"
+      ],
+      "version": "1.0.0"
     }
   ]
 }
