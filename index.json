@@ -324,8 +324,8 @@
         "default": "Turn Relay"
       },
       "description": {
-        "zh-CN": "上游给单会话设了回复轮数上限时，在请求离机前把最早的一段历史摘掉：本地聊天记录完整保留，只有待发送内容变短，上游按新对话继续计数。可按模型生效，支持阈值提前量与压缩/截断两种续命方式。",
-        "default": "When an upstream caps replies per conversation, drop the oldest stretch of history right before the request leaves. The local transcript stays intact; only the outgoing payload gets shorter."
+        "zh-CN": "上游按单会话轮数设限时自动续命。自动识别宿主能力：Nox 系直接调用宿主上下文压缩/重置，AiCode 与 Guru 由插件在请求发出前裁剪。两种策略可选：摘要后继续、直接截断。",
+        "default": "Automatically continue past upstream per-session turn caps. Detects host capability: Nox hosts use native context compaction/reset; AiCode and Guru are handled by trimming the outgoing payload. Two strategies: summarize-then-continue, or hard truncation."
       },
       "author": "xcdha",
       "repository": "https://github.com/xcdha/turn-relay",
@@ -336,7 +336,7 @@
         "tool",
         "integration"
       ],
-      "version": "1.0.3"
+      "version": "2.0.0"
     }
   ]
 }
