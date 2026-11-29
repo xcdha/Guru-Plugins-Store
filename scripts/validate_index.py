@@ -29,8 +29,8 @@ SEMVER = re.compile(
 )
 REPOSITORY = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/?$")
 _ID_SEGMENT = r"[a-z㐀-䶿一-鿿][a-z0-9-㐀-䶿一-鿿]{0,31}"
-PLUGIN_ID = re.compile(rf"^{_ID_SEGMENT}[.]{_ID_SEGMENT}$")
-PUBLISHER = re.compile(rf"^{_ID_SEGMENT}$")
+PLUGIN_ID = re.compile(rf"^{_ID_SEGMENT}[.]{_ID_SEGMENT}\Z")
+PUBLISHER = re.compile(rf"^{_ID_SEGMENT}\Z")
 
 errors = []
 warnings = []
