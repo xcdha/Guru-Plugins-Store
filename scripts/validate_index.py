@@ -2,6 +2,7 @@
 """校验 index.json 的格式、仓库、Release 资产与包内清单。"""
 
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -27,6 +28,9 @@ SEMVER = re.compile(
     r"(?:-([0-9A-Za-z.-]+))?(?:\+([0-9A-Za-z.-]+))?$"
 )
 REPOSITORY = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/?$")
+_ID_SEGMENT = r"[a-z㐀-䶿一-鿿][a-z0-9-㐀-䶿一-鿿]{0,31}"
+PLUGIN_ID = re.compile(rf"^{_ID_SEGMENT}[.]{_ID_SEGMENT}$")
+PUBLISHER = re.compile(rf"^{_ID_SEGMENT}$")
 
 errors = []
 warnings = []
@@ -161,12 +165,28 @@ def parse_repository(url):
     return match.group(1), match.group(2).removesuffix(".git")
 
 
+def valid_plugin_identity(plugin_id, author):
+    return (
+        isinstance(plugin_id, str)
+        and PLUGIN_ID.fullmatch(plugin_id) is not None
+        and isinstance(author, str)
+        and PUBLISHER.fullmatch(author) is not None
+        and author == plugin_id.split(".", 1)[0]
+    )
+
+
+def release_asset_stem(plugin_id):
+    if plugin_id.isascii():
+        return plugin_id
+    return f"cn-{hashlib.sha256(plugin_id.encode('utf-8')).hexdigest()}"
+
+
 def asset_name(plugin_id, version):
-    return f"{plugin_id}_{version}.zip"
+    return f"{release_asset_stem(plugin_id)}_{version}.zip"
 
 
 def asset_version(plugin_id, name):
-    prefix = f"{plugin_id}_"
+    prefix = f"{release_asset_stem(plugin_id)}_"
     if not name.startswith(prefix) or not name.endswith(".zip"):
         return None
     version = name[len(prefix) : -len(".zip")]
@@ -285,8 +305,9 @@ def check_manifest(plugin, manifest, version):
 
 def check_plugin(plugin):
     plugin_id = plugin.get("id")
-    if not isinstance(plugin_id, str) or not plugin_id:
-        error("插件条目缺少合法 id")
+    author = plugin.get("author")
+    if not valid_plugin_identity(plugin_id, author):
+        error(f"插件条目的 id/author 格式非法或 author 与 id 第一段不一致: {plugin_id!r}")
         return
     version = plugin.get("version")
     if version is not None and not isinstance(version, str):
@@ -312,7 +333,7 @@ def check_plugin(plugin):
             expected = (
                 asset_name(plugin_id, version)
                 if version
-                else f"{plugin_id}_*.zip"
+                else f"{release_asset_stem(plugin_id)}_*.zip"
             )
             error(f"{plugin_id}: 未找到 Release 资产 {expected}")
             return

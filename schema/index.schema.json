@@ -59,15 +59,15 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$",
-          "maxLength": 96
+          "pattern": "^[a-z㐀-䶿一-鿿][a-z0-9-㐀-䶿一-鿿]{0,31}[.][a-z㐀-䶿一-鿿][a-z0-9-㐀-䶿一-鿿]{0,31}(?![\\s\\S])",
+          "maxLength": 65
         },
         "name": { "$ref": "#/$defs/localizedName" },
         "description": { "$ref": "#/$defs/localizedDescription" },
         "author": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$",
-          "maxLength": 48
+          "pattern": "^[a-z㐀-䶿一-鿿][a-z0-9-㐀-䶿一-鿿]{0,31}(?![\\s\\S])",
+          "maxLength": 32
         },
         "repository": {
           "type": "string",
