@@ -318,6 +318,89 @@
       "version": "0.2.5"
     },
     {
+      "id": "jieapi.newapi-gateway",
+      "name": {
+        "default": "New API Gateway",
+        "zh-CN": "New API 网关"
+      },
+      "description": {
+        "default": "Runs New API (QuantumNous/new-api) inside the container, registers it as an OpenAI-compatible provider, and opens New API's own web console for channels and tokens.",
+        "zh-CN": "在容器内运行 New API（QuantumNous/new-api），自动注册为 OpenAI 兼容提供商，并提供 New API 自带网页控制台，用来配置渠道与创建令牌。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/newapi-gateway/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "tool",
+        "ui"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "local.session-rollover",
+      "name": {
+        "zh-CN": "会话自动续接",
+        "default": "Session Rollover"
+      },
+      "description": {
+        "zh-CN": "检测供应商会话轮数上限错误，自动创建新会话并发送任务交接记录继续执行。不会调用摘要模型；失败状态和防重复记录保存在插件数据区。",
+        "default": "Creates a new chat and sends a local handoff when a provider conversation turn limit stops the main session. No summarization model is used."
+      },
+      "author": "local",
+      "repository": "https://github.com/chenjing1855/session-rollover-plugin",
+      "homepage": "https://github.com/chenjing1855/session-rollover-plugin",
+      "license": "MIT",
+      "tags": [
+        "integration"
+      ],
+      "version": "1.0.3"
+    },
+    {
+      "id": "qiutian.limit-fallback",
+      "name": {
+        "default": "Session Limit Fallback",
+        "zh-CN": "会话上限最后兜底"
+      },
+      "description": {
+        "default": "By 秋天 (Qiutian). Final HTTP 400 turn-limit rollover with archived subagent links.",
+        "zh-CN": "作者：秋天。仅主运行最终仍因HTTP400轮数上限失败时新建PLAN续接；归档历史与父会话/子代理关联，提供结果和交接归档查询，带去重和续接链上限。独立插件，默认关闭。"
+      },
+      "repository": "https://github.com/chenjing1855/session-limit-fallback-plugin",
+      "version": "0.1.2",
+      "license": "MIT",
+      "author": "qiutian",
+      "homepage": "https://github.com/chenjing1855/session-limit-fallback-plugin",
+      "tags": [
+        "integration",
+        "tool",
+        "ui"
+      ]
+    },
+    {
+      "id": "xsd999333sensei.github",
+      "name": {
+        "default": "GitHub",
+        "zh-CN": "GitHub"
+      },
+      "description": {
+        "default": "A GitHub client inside AiCode following GitHub's Primer design: browse repos and files, edit and commit, read full commit diffs, open issues and pull requests with comments. Needs only a username and a personal access token.",
+        "zh-CN": "遵循 GitHub Primer 设计规范的 GitHub 客户端：浏览仓库与文件、直接编辑并提交、查看完整提交 diff、打开 Issue/PR 并评论。只需账号名与个人访问令牌。"
+      },
+      "author": "xsd999333sensei",
+      "repository": "https://github.com/xsd999333sensei/aicode-github-plugin",
+      "logo": "https://raw.githubusercontent.com/xsd999333sensei/aicode-github-plugin/v1.17.3/icons/logo.png",
+      "homepage": "https://github.com/xsd999333sensei/aicode-github-plugin",
+      "license": "MIT",
+      "tags": [
+        "integration",
+        "tool",
+        "ui"
+      ],
+      "version": "1.17.3"
+    },
+    {
       "id": "xcdha.turn-relay",
       "name": {
         "zh-CN": "轮数续命",
