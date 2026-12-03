@@ -63,8 +63,8 @@
     {
       "id": "wxichen.guizang-design",
       "name": {
-        "default": "Guizang Design",
-        "zh-CN": "歸藏设计"
+        "default": "Design Studio",
+        "zh-CN": "设计工坊"
       },
       "description": {
         "default": "Port of the guizang-design DSH plugin: web decks, social cards, page layout, de-AI editing and a voice profile, sharing one design system, plus a work library that keeps every piece you deliver.",
@@ -80,7 +80,7 @@
         "ui",
         "tool"
       ],
-      "version": "1.0.0"
+      "version": "1.1.2"
     },
     {
       "id": "jieapi.cpa-gateway",
@@ -521,7 +521,8 @@
       "tags": [
         "other"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "min_plugin_api_version": "1.1.0"
     },
     {
       "id": "arsnyeon.ds-harness-remote",
@@ -535,6 +536,7 @@
       },
       "author": "arsnyeon",
       "repository": "https://github.com/arsnyeon/ds-harness-remote-aicode",
+      "logo": "https://raw.githubusercontent.com/arsnyeon/ds-harness-remote-aicode/main/icon.png",
       "license": "MIT",
       "tags": [
         "tool",
