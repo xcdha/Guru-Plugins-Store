@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
 
 concurrency:
   group: validate-index-${{ github.event.pull_request.number || github.ref }}
@@ -28,7 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          ref: ${{ github.event.pull_request.base.ref && format('refs/heads/{0}', github.event.pull_request.base.ref) || github.sha }}
+          fetch-depth: ${{ github.event_name == 'pull_request_target' && '0' || '1' }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -39,35 +39,57 @@ jobs:
         if: github.event_name == 'pull_request_target'
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
         run: |
           base="$(git rev-parse HEAD)"
-          merge_ref="refs/pull/${PR_NUMBER}/merge"
-          gh api --silent "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}"
-          for attempt in {1..5}; do
-            # Fetch the test merge as objects; never check out PR-controlled files.
-            if git fetch --no-tags --depth=2 origin "$merge_ref" &&
-              [[ "$(git show -s --format=%P FETCH_HEAD)" == "$base $PR_HEAD" ]]; then
-              break
-            fi
-            if [[ "$attempt" == 5 ]]; then
-              echo '::error::无法获取匹配当前 PR 的试合并结果，请解决冲突或更新 PR 分支后重试。'
-              exit 1
-            fi
-            sleep 2
-          done
+          # Fetch PR objects without checking out or executing files from the PR.
+          git fetch --no-tags --no-recurse-submodules origin "refs/pull/${PR_NUMBER}/head"
+          head="$(git rev-parse FETCH_HEAD)"
+          if [[ "$head" != "$PR_HEAD" ]]; then
+            printf '::error::PR 分支已更新（预期 %s，实际 %s），请查看新提交的校验结果。\n' "$PR_HEAD" "$head"
+            exit 1
+          fi
+          printf 'PR #%s: base=%s head=%s\n' "$PR_NUMBER" "$base" "$head"
 
-          if [[ "$(git ls-tree --format='%(objectmode)' FETCH_HEAD -- index.json)" != 100644 ]]; then
+          tree="$(git merge-tree --write-tree "$base" "$head")" || {
+            status=$?
+            if [[ "$status" == 1 ]]; then
+              echo '::error::PR 与目标分支存在合并冲突，请解决冲突后重试。'
+            else
+              echo '::error::无法计算 PR 的试合并结果，请检查 Git 日志。'
+            fi
+            exit "$status"
+          }
+
+          changes="$(git -c core.quotePath=false diff --name-status --no-renames "$base" "$tree")"
+          if [[ "$changes" != $'M\tindex.json' ]]; then
+            escape_annotation() {
+              local text="$1"
+              text="${text//%/%25}"
+              text="${text//$'\r'/%0D}"
+              text="${text//$'\n'/%0A}"
+              printf '%s' "$text"
+            }
+            echo '::error::上架 PR 必须且只能修改 index.json，包含其它文件变更的 PR 一律不予通过。'
+            while IFS= read -r line; do
+              [[ -z "$line" ]] && continue
+              echo "::error::不允许的变更：$(escape_annotation "${line//$'\t'/ }")"
+            done <<< "$changes"
+            exit 1
+          fi
+
+          if [[ "$(git ls-tree --format='%(objectmode)' "$tree" -- index.json)" != 100644 ]]; then
             echo '::error file=index.json::索引必须是普通 JSON 文件。'
             exit 1
           fi
           candidate="$RUNNER_TEMP/pr-index.json"
-          git show FETCH_HEAD:index.json > "$candidate"
-          python3 scripts/validate_index.py --index "$candidate" --base-index index.json \
+          git show "$tree:index.json" > "$candidate"
+          base_index="$RUNNER_TEMP/base-index.json"
+          git show "$base:index.json" > "$base_index"
+          python3 scripts/validate_index.py --index "$candidate" --base-index "$base_index" \
             --pr-author-id "$PR_AUTHOR_ID"
       - name: Validate full index
         if: github.event_name != 'pull_request_target'
