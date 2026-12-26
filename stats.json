@@ -1,0 +1,474 @@
+{
+  "generated_at": "2026-12-26T00:10:54Z",
+  "periods": [
+    {
+      "recommendations": [
+        "larou.toolkit",
+        "losting886.shortflow",
+        "plan.planfirst",
+        "lcs.skill-market"
+      ],
+      "starts_at": "2026-12-25T20:00:00Z"
+    },
+    {
+      "recommendations": [
+        "qiutian.limit-fallback",
+        "aiverse.scientific-mode",
+        "lianghuan2191-hub.checkin-gateway",
+        "mo-557.aicode-miyou-pet"
+      ],
+      "starts_at": "2026-12-26T02:00:00Z"
+    },
+    {
+      "recommendations": [
+        "ds.pojia",
+        "lcs.workbuddy",
+        "aiverse.qq-bot",
+        "vanta.niang"
+      ],
+      "starts_at": "2026-12-26T08:00:00Z"
+    },
+    {
+      "recommendations": [
+        "jieapi.plugin-guide",
+        "qiutian.xingchi-relay",
+        "jieapi.remote-ports",
+        "arsnyeon.ds-harness-remote"
+      ],
+      "starts_at": "2026-12-26T14:00:00Z"
+    }
+  ],
+  "plugins": {
+    "adcc.mmsp-bridge": {
+      "recommendation": [
+        -346656,
+        -255898,
+        -165141,
+        -74383
+      ],
+      "repository": "qq1316174657/mmsp-bridge",
+      "score": 2.957208
+    },
+    "aiverse.qq-bot": {
+      "recommendation": [
+        370517,
+        459940,
+        549362,
+        -361215
+      ],
+      "repository": "yhdmgf/aiverse-plugins",
+      "score": 2.920271
+    },
+    "aiverse.scientific-mode": {
+      "recommendation": [
+        495324,
+        606102,
+        -283121,
+        -172343
+      ],
+      "repository": "yhdmgf/aiverse-plugins",
+      "score": 3.069146
+    },
+    "arsnyeon.ds-harness-remote": {
+      "recommendation": [
+        319847,
+        406601,
+        493354,
+        580108
+      ],
+      "repository": "arsnyeon/ds-harness-remote-aicode",
+      "score": 2.90922
+    },
+    "ds.pojia": {
+      "recommendation": [
+        369189,
+        491979,
+        614768,
+        -262442
+      ],
+      "repository": "1014411313/spoof-proxy",
+      "score": 3.097102
+    },
+    "dsh.purge": {
+      "recommendation": [
+        -657143,
+        -657143,
+        -657143,
+        -657143
+      ],
+      "repository": "hakusho1dhsj/wuziqi",
+      "score": 3.59289
+    },
+    "jieapi.backup-helper": {
+      "recommendation": [
+        -292088,
+        -198661,
+        -105235,
+        -11808
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 2.980806
+    },
+    "jieapi.cpa-gateway": {
+      "recommendation": [
+        -223093,
+        -223093,
+        -223093,
+        -223093
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.196364
+    },
+    "jieapi.desktop-pet": {
+      "recommendation": [
+        152685,
+        256789,
+        360893,
+        464997
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.029748
+    },
+    "jieapi.github": {
+      "recommendation": [
+        -67981,
+        61482,
+        190944,
+        320407
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.117323
+    },
+    "jieapi.kilo-gateway": {
+      "recommendation": [
+        -373343,
+        -241211,
+        -109079,
+        23054
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.155168
+    },
+    "jieapi.lm-fingerprint": {
+      "recommendation": [
+        -196932,
+        -66134,
+        64663,
+        195461
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.135145
+    },
+    "jieapi.magpie-gateway": {
+      "recommendation": [
+        -224778,
+        -224778,
+        -224778,
+        -224778
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.18544
+    },
+    "jieapi.newapi-gateway": {
+      "recommendation": [
+        -101840,
+        -3074,
+        95691,
+        194457
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 2.998956
+    },
+    "jieapi.plugin-guide": {
+      "recommendation": [
+        305745,
+        420527,
+        535308,
+        650090
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.076426
+    },
+    "jieapi.remote-ports": {
+      "recommendation": [
+        257490,
+        381614,
+        505738,
+        629862
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.09852
+    },
+    "jieapi.vue-language": {
+      "recommendation": [
+        -36856,
+        83264,
+        203384,
+        323504
+      ],
+      "repository": "jieapi/aicode-plugins",
+      "score": 3.095491
+    },
+    "jinghan.spoof-proxy": {
+      "recommendation": [
+        -7621,
+        89810,
+        187240,
+        284671
+      ],
+      "repository": "hakusho1dhsj/wuziqi",
+      "score": 2.991004
+    },
+    "larou.toolkit": {
+      "recommendation": [
+        641728,
+        -230144,
+        -102016,
+        26113
+      ],
+      "repository": "wqchd/toolkit",
+      "score": 3.10268
+    },
+    "lcs.mcp-market": {
+      "recommendation": [
+        -312824,
+        -203381,
+        -93939,
+        15504
+      ],
+      "repository": "hakusho1dhsj/wuziqi",
+      "score": 3.063136
+    },
+    "lcs.skill-market": {
+      "recommendation": [
+        571373,
+        -312511,
+        -196395,
+        -80279
+      ],
+      "repository": "hakusho1dhsj/wuziqi",
+      "score": 3.079913
+    },
+    "lcs.workbuddy": {
+      "recommendation": [
+        329391,
+        446842,
+        564292,
+        -318257
+      ],
+      "repository": "hakusho1dhsj/wuziqi",
+      "score": 3.081852
+    },
+    "lianghuan2191-hub.checkin-gateway": {
+      "recommendation": [
+        449501,
+        557609,
+        -334283,
+        -226175
+      ],
+      "repository": "lianghuan2191-hub/aicode-qiandaowanguan",
+      "score": 3.058557
+    },
+    "lianghuan2191-hub.novel-workshop": {
+      "recommendation": [
+        -85258,
+        16177,
+        117611,
+        219046
+      ],
+      "repository": "lianghuan2191-hub/aicode-xiaoshuogonfan",
+      "score": 3.003961
+    },
+    "local.relay-spoof": {
+      "recommendation": [
+        -321609,
+        -221509,
+        -121409,
+        -21309
+      ],
+      "repository": "chenjing1855/relay-spoof-plugin",
+      "score": 3.003733
+    },
+    "local.session-rollover": {
+      "recommendation": [
+        58041,
+        183500,
+        308958,
+        434417
+      ],
+      "repository": "chenjing1855/session-rollover-plugin",
+      "score": 3.09997
+    },
+    "losting886.music": {
+      "recommendation": [
+        -87018,
+        9078,
+        105174,
+        201270
+      ],
+      "repository": "losting886/cloud-music",
+      "score": 2.990685
+    },
+    "losting886.shortflow": {
+      "recommendation": [
+        633649,
+        -263581,
+        -160812,
+        -58042
+      ],
+      "repository": "losting886/shortflow",
+      "score": 3.009519
+    },
+    "mi.spoof-proxy": {
+      "recommendation": [
+        399915,
+        399915,
+        399915,
+        399915
+      ],
+      "repository": "1014411313/spoof-proxy",
+      "score": 3.162491
+    },
+    "mira-dawn.dsh-purge": {
+      "recommendation": [
+        13045,
+        134500,
+        255954,
+        377409
+      ],
+      "repository": "mira-dawn/dsh-purge",
+      "score": 3.095636
+    },
+    "mo-557.aicode-miyou-pet": {
+      "recommendation": [
+        422117,
+        507536,
+        -407046,
+        -321627
+      ],
+      "repository": "mo-557520/aicode-miyou-pet",
+      "score": 2.890721
+    },
+    "plan.planfirst": {
+      "recommendation": [
+        601290,
+        -285263,
+        -171817,
+        -58370
+      ],
+      "repository": "mira-dawn/ce",
+      "score": 3.072115
+    },
+    "qiutian.limit-fallback": {
+      "recommendation": [
+        539888,
+        627976,
+        -283936,
+        -195848
+      ],
+      "repository": "chenjing1855/session-limit-fallback-plugin",
+      "score": 2.909945
+    },
+    "qiutian.xingchi-relay": {
+      "recommendation": [
+        311959,
+        424071,
+        536183,
+        648295
+      ],
+      "repository": "chenjing1855/xingchi-relay-plugin",
+      "score": 3.069399
+    },
+    "raccoon.gateway": {
+      "recommendation": [
+        -295833,
+        -190394,
+        -84956,
+        20483
+      ],
+      "repository": "hakusho1dhsj/wuziqi",
+      "score": 3.04812
+    },
+    "sensenova.gateway": {
+      "recommendation": [
+        -179652,
+        -84890,
+        9871,
+        104633
+      ],
+      "repository": "hakusho1dhsj/wuziqi",
+      "score": 2.989877
+    },
+    "vanta.gateway": {
+      "recommendation": [
+        -135921,
+        -17135,
+        101650,
+        220436
+      ],
+      "repository": "hye-steam/vantacode",
+      "score": 3.082196
+    },
+    "vanta.niang": {
+      "recommendation": [
+        380928,
+        465012,
+        549096,
+        -366820
+      ],
+      "repository": "hye-steam/vanta-plugins-store",
+      "score": 2.774213
+    },
+    "wxichen.dsh-pet": {
+      "recommendation": [
+        342857,
+        342857,
+        342857,
+        342857
+      ],
+      "repository": "wxichen/aicode-plugins",
+      "score": 3.226218
+    },
+    "wxichen.guizang-design": {
+      "recommendation": [
+        380100,
+        380100,
+        380100,
+        380100
+      ],
+      "repository": "wxichen/aicode-plugins",
+      "score": 3.450718
+    },
+    "wxichen.imbridge": {
+      "recommendation": [
+        -134104,
+        -42012,
+        50080,
+        142172
+      ],
+      "repository": "wxichen/aicode-plugins",
+      "score": 2.97414
+    },
+    "wxichen.memory": {
+      "recommendation": [
+        47863,
+        174657,
+        301450,
+        428244
+      ],
+      "repository": "wxichen/aicode-plugins",
+      "score": 3.101277
+    },
+    "wxichen.yunget": {
+      "recommendation": [
+        163247,
+        270021,
+        376794,
+        483568
+      ],
+      "repository": "wxichen/aicode-plugins",
+      "score": 3.048994
+    }
+  },
+  "schema_version": 3
+}
